@@ -30,7 +30,7 @@ export function createAirflowSystem() {
   tunnelGroup.position.set(-0.68, STAGE.airfoilCenterY, STAGE.z.hero);
   root.add(tunnelGroup);
 
-  const laneYs = [-1.45, -1.02, -0.62, -0.26, 0.08, 0.42, 0.78, 1.18, 1.60];
+  const laneYs = [-1.52, -1.10, -0.70, -0.32, 0.16, 0.50, 0.86, 1.24, 1.64];
   const segsPerLane = 22;
   const totalTunnelRibbons = laneYs.length * segsPerLane;
 
@@ -117,7 +117,7 @@ export function createAirflowSystem() {
     let idx = 0;
     for (let l = 0; l < laneMeta.length; l++) {
       const m = laneMeta[l];
-      const isUpper = m.laneY >= -0.06;
+      const isUpper = m.laneY >= 0.0;
       // Upper streamlines physically travel faster across the chord so they overtake lower ones!
       const laneAvgSpeed = isUpper ? speed * 1.32 : speed * 0.92;
 

@@ -239,18 +239,22 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
       drawDraftingTag(c.x, c.y + 82 + len, "BERAT · 300 TON", "Gaya Gravitasi (Weight)", PALETTE.vermilion, false, ov.weightVec);
     }
 
-    // 3. S2 — Thrust (left) vs Drag (right)
+    // 3. S2 — Thrust (left) vs Drag (right) placed cleanly inside vertical 9:16 margins (above fuselage)
     if (ov.thrustVec > 0.01 && state.aircraft.visible) {
       const nose = projectObj(aircraftAnchors.nose, camera);
-      const len = 128 * ov.thrustVec;
-      drawVectorArrow(nose.x - 16, nose.y, nose.x - 16 - len, nose.y, PALETTE.vermilion, ov.thrustVec, { width: 6, head: 18 });
-      drawDraftingTag(nose.x - 16 - len * 0.5, nose.y - 44, "THRUST", "Dorongan Mesin Jet", PALETTE.vermilion, false, ov.thrustVec);
+      const len = 136 * ov.thrustVec;
+      const yA = nose.y - 122;
+      const xStart = clamp(nose.x + 150, 210, WIDTH - 140);
+      drawVectorArrow(xStart, yA, xStart - len, yA, PALETTE.vermilion, ov.thrustVec, { width: 6, head: 18 });
+      drawDraftingTag(xStart - len * 0.5, yA - 44, "THRUST", "Dorongan Mesin Jet", PALETTE.vermilion, false, ov.thrustVec);
     }
     if (ov.dragVec > 0.01 && state.aircraft.visible) {
       const tail = projectObj(aircraftAnchors.tail, camera);
-      const len = 82 * ov.dragVec;
-      drawVectorArrow(tail.x + 12, tail.y, tail.x + 12 + len, tail.y, PALETTE.slateDark, ov.dragVec * 0.88, { width: 4, head: 14, dashed: true });
-      drawDraftingTag(tail.x + 12 + len * 0.4, tail.y - 40, "DRAG", "Hambatan Udara", PALETTE.slateDark, false, ov.dragVec * 0.9);
+      const len = 104 * ov.dragVec;
+      const yA = tail.y - 178;
+      const xStart = clamp(tail.x - 165, 360, WIDTH - 165);
+      drawVectorArrow(xStart, yA, xStart + len, yA, PALETTE.slateDark, ov.dragVec * 0.90, { width: 4.5, head: 15, dashed: true });
+      drawDraftingTag(xStart + len * 0.45, yA - 42, "DRAG", "Hambatan Udara", PALETTE.slateDark, false, ov.dragVec * 0.92);
     }
 
     // 4. S3 — Airfoil Camber & Angle of Attack Protractor Etching
@@ -299,26 +303,30 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
       );
     }
 
-    // 5. S4 — Signature Shot: Downwash (Action) + Lift (Reaction) + Pressure Gauges
+    // 5. S4 — Signature Shot: Downwash (Action) + Lift (Reaction) + Pressure Gauges (zero overlap & zero clipping!)
     if (ov.downwashVec > 0.01 && state.airfoil.visible) {
       const te = projectObj(airfoilAnchors.trailingEdge, camera);
-      const len = 148 * ov.downwashVec;
-      drawVectorArrow(te.x + 16, te.y + 8, te.x + 76, te.y + 8 + len, PALETTE.highPressure, ov.downwashVec, { width: 6, head: 18 });
-      drawDraftingTag(te.x + 42, te.y + len + 46, "DOWNWASH", "Udara Dibelokkan ke Bawah", "#F07B59", true, ov.downwashVec);
+      const len = 132 * ov.downwashVec;
+      const sx = Math.min(te.x + 8, WIDTH - 92);
+      const ex = Math.min(sx + 48, WIDTH - 44);
+      drawVectorArrow(sx, te.y + 12, ex, te.y + 12 + len, PALETTE.highPressure, ov.downwashVec, { width: 6, head: 18 });
+      drawDraftingTag(WIDTH - 40, te.y + len + 48, "DOWNWASH", "Udara Dibelokkan ke Bawah", "#F07B59", true, ov.downwashVec, "right");
     }
     if (ov.reactionLiftVec > 0.01 && state.airfoil.visible) {
       const top = projectObj(airfoilAnchors.upperMid, camera);
-      const len = 165 * ov.reactionLiftVec;
-      drawVectorArrow(top.x - 24, top.y - 18, top.x - 24, top.y - 18 - len, PALETTE.lowPressureLight, ov.reactionLiftVec, { width: 7, head: 20 });
-      drawDraftingTag(top.x - 24, top.y - 54 - len, "GAYA ANGKAT (LIFT)", "Reaksi Dorong ke Atas", "#7AD0EE", true, ov.reactionLiftVec);
+      const len = 152 * ov.reactionLiftVec;
+      const lx = Math.max(175, top.x - 36);
+      drawVectorArrow(lx, top.y - 18, lx, top.y - 18 - len, PALETTE.lowPressureLight, ov.reactionLiftVec, { width: 7, head: 20 });
+      drawDraftingTag(lx, top.y - 58 - len, "GAYA ANGKAT (LIFT)", "Reaksi Dorong ke Atas", "#7AD0EE", true, ov.reactionLiftVec);
     }
     if (ov.lowPressLabel > 0.01 && state.airfoil.visible) {
       const gUp = projectObj(stageGauges.upperGauge.group, camera);
-      drawDraftingTag(gUp.x, gUp.y - 84, "TEKANAN RENDAH", "Aliran Atas Lebih Cepat", "#7AD0EE", true, ov.lowPressLabel);
+      drawDraftingTag(gUp.x - 10, gUp.y - 116, "TEKANAN RENDAH", "Aliran Atas Lebih Cepat", "#7AD0EE", true, ov.lowPressLabel, "center");
     }
     if (ov.highPressLabel > 0.01 && state.airfoil.visible) {
       const gLo = projectObj(stageGauges.lowerGauge.group, camera);
-      drawDraftingTag(gLo.x, gLo.y + 86, "TEKANAN TINGGI", "Menyangga dari Bawah", "#F07B59", true, ov.highPressLabel);
+      // Placed cleanly to the right of lower brass gauge — 100% clear of y=79% subtitle!
+      drawDraftingTag(gLo.x + 92, gLo.y - 8, "TEKANAN TINGGI", "Menyangga dari Bawah", "#F07B59", true, ov.highPressLabel, "left");
     }
 
     // 6. S5 — Flap Callout & Lift > Weight Balance on Liftoff

@@ -98,7 +98,8 @@ export function evalTimeline(rawT) {
 
       const rollEase = smoothstep(9.0, 20.6, t);
       const accel = smoothstep(12.0, 20.6, t);
-      thrust = lerp(0.06, 1.0, smoothstep(11.8, 16.5, t));
+      // Zero exhaust plume while parked in S1; ramp cleanly once engines spool in S2
+      thrust = lerp(0.0, 1.0, smoothstep(11.8, 16.5, t));
       airSpeed = lerp(0.0, 0.92, smoothstep(9.0, 19.6, t));
 
       // Analytical integral of velocity for smooth deterministic runway scroll & wheel rotation
@@ -200,14 +201,14 @@ export function evalTimeline(rawT) {
     lookY = lerp(-0.32, -0.68, u);
     fov = 33;
   } else if (t < 20.90) {
-    // S2: Dynamic tighter tracking push-in toward turbofan & sweeping wing
+    // S2: Dynamic tracking push-in keeping full aircraft + THRUST/DRAG labels cleanly inside 9:16 margins
     const u = smootherstep(11.45, 20.90, t);
-    camX = lerp(0.45, -1.55, u);
-    camY = lerp(-0.35, -0.58, u);
-    camZ = lerp(12.8, 11.0, u);
-    lookX = lerp(0.0, -0.22, u);
-    lookY = lerp(-0.68, -0.82, u);
-    fov = lerp(33, 31, u);
+    camX = lerp(0.45, -1.05, u);
+    camY = lerp(-0.35, -0.48, u);
+    camZ = lerp(13.2, 12.6, u);
+    lookX = lerp(0.0, -0.08, u);
+    lookY = lerp(-0.68, -0.76, u);
+    fov = 33;
   } else if (t < 32.75) {
     // S3: Studio oblique macro-medium emphasizing 2.5D Layer-Peel aluminum skin & birch ribs
     const u = smootherstep(20.90, 32.75, t);
@@ -228,15 +229,15 @@ export function evalTimeline(rawT) {
     lookY = 0.26;
     fov = 32;
   } else if (t < 60.45) {
-    // S5: Runway flap close-track -> vertical crane climb following liftoff!
+    // S5: Runway flap track -> vertical crane climb following liftoff with generous right margin for tail!
     const trackU = smootherstep(50.30, 57.60, t);
     const liftCamU = smootherstep(57.80, 60.45, t);
-    camX = lerp(1.25, -0.95, trackU) * (1 - liftCamU * 0.45);
-    camY = lerp(-0.52, -0.45, trackU) + altitude * 0.88;
-    camZ = lerp(11.4, 13.2, smoothstep(55.5, 60.45, t));
-    lookX = lerp(0.18, -0.05, trackU);
-    lookY = lerp(-0.82, -0.78, trackU) + altitude * 0.92;
-    fov = lerp(31, 33, liftCamU);
+    camX = lerp(1.05, -0.75, trackU) * (1 - liftCamU * 0.45);
+    camY = lerp(-0.46, -0.38, trackU) + altitude * 0.88;
+    camZ = lerp(12.6, 13.8, smoothstep(54.5, 60.45, t));
+    lookX = lerp(0.08, 0.0, trackU);
+    lookY = lerp(-0.78, -0.72, trackU) + altitude * 0.92;
+    fov = lerp(32, 33, liftCamU);
   } else {
     // S6: Majestic pull-back wide 2.5D sky diorama (generous breathing sky around cruising plane)
     const u = smootherstep(60.45, 69.80, t);

@@ -104,39 +104,45 @@ export function createAirfoil(texSets) {
     return shape;
   }
 
-  // 1. Vertical Spring Rail & Brass Protractor Mount (non-rotating frame behind wing at z = -0.44)
+  // 1. Full-Height Vertical Brass Guide Rail & Protractor Mount (anchored cleanly from floor to ceiling frame!)
   const mountGroup = new THREE.Group();
   mountGroup.position.set(0, 0, -0.44);
   root.add(mountGroup);
 
-  const railRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.35, 16), matBrass);
+  const railRod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 6.9, 16), matBrass);
+  railRod.position.set(0, 0.28, 0);
   mountGroup.add(railRod);
 
-  // Brass Protractor Degree Arc behind quarter-chord pivot
-  const protArc = new THREE.Mesh(new THREE.RingGeometry(0.74, 0.80, 48, 1, -0.42, 0.95), matBrass);
+  // Turned brass stop collar at bottom of spring
+  const springStop = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.06, 20), matBrass);
+  springStop.position.set(0, -0.78, 0);
+  mountGroup.add(springStop);
+
+  // Brass Protractor Degree Arc behind quarter-chord pivot (crisp museum instrument silhouette)
+  const protArc = new THREE.Mesh(new THREE.RingGeometry(0.86, 0.93, 48, 1, -0.36, 0.72), matBrass);
   protArc.position.set(0, 0, 0.02);
   mountGroup.add(protArc);
 
   // Degree tick marks around protractor arc
-  const tickGeo = new THREE.BoxGeometry(0.06, 0.012, 0.015);
-  for (let deg = -15; deg <= 30; deg += 5) {
+  const tickGeo = new THREE.BoxGeometry(0.07, 0.014, 0.016);
+  for (let deg = -15; deg <= 15; deg += 5) {
     const rad = (deg * Math.PI) / 180;
     const tick = new THREE.Mesh(tickGeo, matBrass);
-    const r = 0.83;
+    const r = 0.96;
     tick.position.set(Math.cos(rad) * r, Math.sin(rad) * r, 0.025);
     tick.rotation.z = rad;
     mountGroup.add(tick);
   }
 
-  // Helical brass coil spring below carriage showing elastic lift response
+  // Helical brass coil spring resting cleanly on springStop (-0.76) up to carriage (-0.04)
   const springPts = [];
   const turns = 7;
   for (let i = 0; i <= 70; i++) {
     const u = i / 70;
     const ang = u * turns * Math.PI * 2;
-    springPts.push(new THREE.Vector3(Math.cos(ang) * 0.065, -u * 0.72, Math.sin(ang) * 0.065));
+    springPts.push(new THREE.Vector3(Math.cos(ang) * 0.068, -u * 0.72, Math.sin(ang) * 0.068));
   }
-  const springGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 84, 0.012, 8, false);
+  const springGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 84, 0.013, 8, false);
   const springMesh = new THREE.Mesh(springGeo, matBrass);
   springMesh.position.set(0, -0.04, 0);
   mountGroup.add(springMesh);

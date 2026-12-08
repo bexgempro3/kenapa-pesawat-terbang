@@ -122,51 +122,51 @@ export function createAircraft(texSets) {
   noseBand.position.set(-1.55, 0.01, 0);
   bodyGroup.add(noseBand);
 
-  // Vermilion heritage cheatline + thin brass pinstripe along fuselage flanks (offset cleanly to avoid Z-fighting)
+  // Vermilion heritage cheatline applique standing cleanly proud of fuselage bevel (z face at ±0.185)
   const stripeShape = new THREE.Shape();
-  stripeShape.moveTo(-1.52, -0.03);
-  stripeShape.lineTo(1.52, 0.08);
-  stripeShape.lineTo(1.52, 0.01);
-  stripeShape.lineTo(-1.52, -0.09);
+  stripeShape.moveTo(-1.46, 0.03);
+  stripeShape.lineTo(1.38, 0.09);
+  stripeShape.lineTo(1.38, 0.03);
+  stripeShape.lineTo(-1.46, -0.02);
   stripeShape.closePath();
 
   const stripeGeo = new THREE.ExtrudeGeometry(stripeShape, {
-    depth: 0.012,
+    depth: 0.016,
     bevelEnabled: false,
   });
   for (const side of [-1, 1]) {
     const stripe = new THREE.Mesh(stripeGeo, matVermilion);
-    stripe.position.set(0, 0, side * 0.188 - (side < 0 ? 0.012 : 0));
+    stripe.position.set(0, 0, side > 0 ? 0.184 : -0.200);
     bodyGroup.add(stripe);
   }
 
-  // Sculpted cockpit windscreen on both flanks
+  // Sculpted cockpit windscreen standing cleanly proud on both flanks
   const cockShape = new THREE.Shape();
-  cockShape.moveTo(-1.52, 0.10);
-  cockShape.bezierCurveTo(-1.46, 0.18, -1.35, 0.22, -1.21, 0.22);
-  cockShape.lineTo(-1.18, 0.11);
+  cockShape.moveTo(-1.50, 0.11);
+  cockShape.bezierCurveTo(-1.43, 0.19, -1.32, 0.23, -1.17, 0.23);
+  cockShape.lineTo(-1.14, 0.11);
   cockShape.closePath();
-  const cockGeo = new THREE.ExtrudeGeometry(cockShape, { depth: 0.016, bevelEnabled: false, curveSegments: 16 });
+  const cockGeo = new THREE.ExtrudeGeometry(cockShape, { depth: 0.022, bevelEnabled: false, curveSegments: 16 });
   for (const side of [-1, 1]) {
     const cock = new THREE.Mesh(cockGeo, matSlateGlass);
-    cock.position.set(0, 0, side * 0.186 - (side < 0 ? 0.016 : 0));
+    cock.position.set(0, 0, side > 0 ? 0.184 : -0.206);
     bodyGroup.add(cock);
   }
 
-  // Row of 11 neat rounded cabin windows on both flanks
+  // Row of 11 crisp rounded cabin windows standing cleanly proud on both flanks
   const winShape = new THREE.Shape();
   const ww = 0.034;
-  const wh = 0.048;
+  const wh = 0.052;
   winShape.moveTo(-ww, -wh * 0.45);
   winShape.absarc(0, -wh * 0.45, ww, Math.PI, 0, false);
   winShape.absarc(0, wh * 0.45, ww, 0, Math.PI, false);
   winShape.closePath();
-  const winGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.014, bevelEnabled: false, curveSegments: 10 });
+  const winGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.020, bevelEnabled: false, curveSegments: 10 });
   for (let i = 0; i < 11; i++) {
     const wx = -0.92 + i * 0.185;
     for (const side of [-1, 1]) {
       const win = new THREE.Mesh(winGeo, matSlateGlass);
-      win.position.set(wx, 0.135, side * 0.188 - (side < 0 ? 0.014 : 0));
+      win.position.set(wx, 0.145, side > 0 ? 0.184 : -0.204);
       bodyGroup.add(win);
     }
   }
@@ -193,17 +193,17 @@ export function createAircraft(texSets) {
   tailMesh.receiveShadow = true;
   bodyGroup.add(tailMesh);
 
-  // Cream diagonal aviation stripe on tail fin
+  // Cream diagonal aviation stripe on tail fin (tail bevel ends at ±0.053 -> place cleanly at ±0.055)
   const chevShape = new THREE.Shape();
-  chevShape.moveTo(1.28, 0.54);
-  chevShape.lineTo(1.82, 0.54);
-  chevShape.lineTo(1.84, 0.66);
-  chevShape.lineTo(1.38, 0.66);
+  chevShape.moveTo(1.28, 0.56);
+  chevShape.lineTo(1.81, 0.56);
+  chevShape.lineTo(1.83, 0.67);
+  chevShape.lineTo(1.37, 0.67);
   chevShape.closePath();
-  const chevGeo = new THREE.ExtrudeGeometry(chevShape, { depth: 0.012, bevelEnabled: false });
+  const chevGeo = new THREE.ExtrudeGeometry(chevShape, { depth: 0.014, bevelEnabled: false });
   for (const side of [-1, 1]) {
     const chev = new THREE.Mesh(chevGeo, matPaperCream);
-    chev.position.set(0, 0, side * 0.052 - (side < 0 ? 0.012 : 0));
+    chev.position.set(0, 0, side > 0 ? 0.054 : -0.068);
     bodyGroup.add(chev);
   }
 
@@ -239,21 +239,21 @@ export function createAircraft(texSets) {
   nearWingMesh.receiveShadow = true;
   nearWingGroup.add(nearWingMesh);
 
-  // Vermilion sculpted winglet on foreground wingtip
+  // Sleek sculpted vermilion winglet on foreground wingtip
   const wingletShape = new THREE.Shape();
-  wingletShape.moveTo(-0.22, 0);
-  wingletShape.bezierCurveTo(-0.14, 0.18, 0.04, 0.28, 0.18, 0.28);
-  wingletShape.lineTo(0.26, 0.0);
+  wingletShape.moveTo(-0.14, 0);
+  wingletShape.bezierCurveTo(-0.07, 0.11, 0.04, 0.17, 0.14, 0.17);
+  wingletShape.lineTo(0.21, 0.0);
   wingletShape.closePath();
   const wingletGeo = new THREE.ExtrudeGeometry(wingletShape, {
-    depth: 0.024,
+    depth: 0.022,
     bevelEnabled: true,
-    bevelThickness: 0.006,
-    bevelSize: 0.006,
+    bevelThickness: 0.005,
+    bevelSize: 0.005,
     bevelSegments: 2,
   });
   const wingletMesh = new THREE.Mesh(wingletGeo, matVermilion);
-  wingletMesh.position.set(0.18, 0.01, 1.04);
+  wingletMesh.position.set(0.22, 0.01, 1.04);
   wingletMesh.castShadow = true;
   nearWingGroup.add(wingletMesh);
 
@@ -325,10 +325,10 @@ export function createAircraft(texSets) {
   intakeRing.position.set(-0.32, 0, 0);
   engineGroup.add(intakeRing);
 
-  // Dark inner throat
-  const throat = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.122, 0.22, 24), matSlateGlass);
+  // Dark inner throat recessed cleanly BEHIND spinning fan blades (front face at x = -0.22)
+  const throat = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.122, 0.20, 24), matSlateGlass);
   throat.rotation.z = Math.PI * 0.5;
-  throat.position.set(-0.22, 0, 0);
+  throat.position.set(-0.12, 0, 0);
   engineGroup.add(throat);
 
   // Exhaust core nozzle cone
@@ -337,22 +337,23 @@ export function createAircraft(texSets) {
   cone.position.set(0.42, 0, 0);
   engineGroup.add(cone);
 
-  // Spinning 12-blade turbofan rotor
+  // Spinning 12-blade turbofan rotor positioned proudly in front of dark throat
   const fanGroup = new THREE.Group();
-  fanGroup.position.set(-0.27, 0, 0);
-  const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.044, 0.11, 16), matBrass);
+  fanGroup.position.set(-0.26, 0, 0);
+  const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.10, 16), matBrass);
   spinner.rotation.z = Math.PI * 0.5;
   spinner.position.set(-0.04, 0, 0);
   fanGroup.add(spinner);
 
-  const bladeGeo = new THREE.BoxGeometry(0.018, 0.105, 0.034);
+  const bladeGeo = new THREE.BoxGeometry(0.014, 0.11, 0.036);
+  const matBlade = new THREE.MeshStandardMaterial({ color: "#DFD9CE", roughness: 0.36, metalness: 0.45 });
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
     const holder = new THREE.Group();
     holder.rotation.x = a;
-    const blade = new THREE.Mesh(bladeGeo, matAlumDark);
-    blade.position.set(0, 0.068, 0);
-    blade.rotation.y = 0.42; // realistic fan pitch twist
+    const blade = new THREE.Mesh(bladeGeo, matBlade);
+    blade.position.set(0, 0.064, 0);
+    blade.rotation.y = 0.46;
     holder.add(blade);
     fanGroup.add(holder);
   }

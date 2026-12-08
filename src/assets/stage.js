@@ -153,14 +153,42 @@ export function createStages(texSets) {
   ridgeMesh.receiveShadow = true;
   groundGroup.add(ridgeMesh);
 
-  // Cream paper airfield apron strip below runway level
+  // Layered 2.5D cardstock airfield apron terraces below runway (adds rich papercraft depth without cluttering subtitles)
   const apronMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(20, 2.2, 4.8),
+    new THREE.BoxGeometry(24, 2.8, 4.8),
     new THREE.MeshStandardMaterial({ color: "#DFD7CA", map: texSets.cardstockCream.map, roughness: 0.94 })
   );
-  apronMesh.position.set(0, STAGE.groundY - 1.15, -0.6);
+  apronMesh.position.set(0, STAGE.groundY - 1.45, -0.6);
   apronMesh.receiveShadow = true;
   groundGroup.add(apronMesh);
+
+  // Soft muted archival sage-paper shoulder strip tucked just ahead of runway edge
+  const sageMat = new THREE.MeshStandardMaterial({
+    color: "#CDD5C8",
+    map: texSets.cardstockCream.map,
+    bumpMap: texSets.cardstockCream.bumpMap,
+    bumpScale: 0.005,
+    roughness: 0.93,
+  });
+  const grassStripFront = new THREE.Mesh(new THREE.BoxGeometry(24, 0.08, 0.95), sageMat);
+  grassStripFront.position.set(0, STAGE.groundY - 0.14, 1.18);
+  grassStripFront.receiveShadow = true;
+  groundGroup.add(grassStripFront);
+
+  const grassStripBack = new THREE.Mesh(new THREE.BoxGeometry(24, 0.08, 1.35), sageMat);
+  grassStripBack.position.set(0, STAGE.groundY - 0.09, -1.25);
+  grassStripBack.receiveShadow = true;
+  groundGroup.add(grassStripBack);
+
+  // Tactile layered foreground cardstock step lip framing the bottom edge of diorama
+  const fgTerrace = new THREE.Mesh(
+    new THREE.BoxGeometry(24, 0.55, 0.14),
+    new THREE.MeshStandardMaterial({ color: "#D5CCBE", map: texSets.cardstockCream.map, roughness: 0.92 })
+  );
+  fgTerrace.position.set(0, STAGE.groundY - 1.82, 1.68);
+  fgTerrace.castShadow = true;
+  fgTerrace.receiveShadow = true;
+  groundGroup.add(fgTerrace);
 
   // Tactile Slate-Paper Runway Deck — EXACT top surface at y = STAGE.groundY (-1.650)
   const runwayTex = texSets.runway.map;
@@ -339,13 +367,13 @@ export function createStages(texSets) {
     return { group: g, needlePivot };
   }
 
-  // Positioned cleanly in upper-right & lower-left corners of chamber (clear of wing & y=79% subtitles!)
+  // Positioned cleanly in upper-right & lower-left corners of chamber (well above y=79% subtitles!)
   const upperGauge = createManometer(PALETTE.lowPressure, -1);
-  upperGauge.group.position.set(1.26, 2.52, -0.25);
+  upperGauge.group.position.set(1.24, 2.48, -0.25);
   chamberStage.add(upperGauge.group);
 
   const lowerGauge = createManometer(PALETTE.highPressure, 1);
-  lowerGauge.group.position.set(-1.26, -1.48, -0.25);
+  lowerGauge.group.position.set(-1.32, -1.16, -0.25);
   chamberStage.add(lowerGauge.group);
 
   // =========================================================================

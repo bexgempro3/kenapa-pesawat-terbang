@@ -37,6 +37,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
           python3 -m pip install --quiet numpy scipy soundfile
@@ -111,6 +112,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
 
@@ -144,6 +146,7 @@ jobs:
 
       - name: Concatenate Chunks & Two-Pass Loudnorm Audio Mux
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p out
           find work -name 'chunk_*.mp4' | sort | awk '{print "file \x27" $0 "\x27"}' > chunks.txt
           cat chunks.txt
