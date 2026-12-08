@@ -1,0 +1,88 @@
+name: Look-Dev & Contact-Sheet QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: lookdev | qa | style-ref"
+        required: true
+        default: "lookdev"
+        type: choice
+        options:
+          - lookdev
+          - qa
+          - style-ref
+      style_ref_times:
+        description: "4 space-separated timestamps for style-ref mode"
+        required: false
+        default: "2.5 22.0 36.0 54.0"
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-pw-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pw-
+
+      - name: Install Node & Chromium Headless Shell
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+
+      - name: Run Look-Dev & Asset QA
+        if: inputs.mode == 'lookdev'
+        run: |
+          node scripts/still.mjs . --plan out/lookdev/plan.json --size 720x1280 --angle swiftshader
+
+      - name: Upload Look-Dev Artifacts
+        if: inputs.mode == 'lookdev'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lookdev-output
+          path: out/lookdev/
+          retention-days: 1
+
+      - name: Run Audio Mix & Contact-Sheet QA
+        if: inputs.mode == 'qa'
+        run: |
+          python3 -m pip install --quiet numpy scipy soundfile
+          node scripts/fetch-sfx.mjs audio/sfx-manifest.json
+          node scripts/events.mjs . --out audio/events.json --size 720x1280 --angle swiftshader
+          python3 audio/mix.py | tee out/qa/mix.log
+          node scripts/still.mjs . --plan out/qa/plan.json --size 720x1280 --angle swiftshader
+
+      - name: Upload QA Artifacts
+        if: inputs.mode == 'qa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-output
+          path: |
+            out/qa/
+            audio/events.json
+          retention-days: 1
+
+      - name: Generate 2x2 Style Reference
+        if: inputs.mode == 'style-ref'
+        run: |
+          node scripts/still.mjs . ${{ inputs.style_ref_times }} \
+            --size 720x1280 --scale 0.75 --sheet style-ref.jpg --angle swiftshader
+
+      - name: Upload Style Reference
+        if: inputs.mode == 'style-ref'
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-ref-output
+          path: style-ref.jpg
+          retention-days: 1
