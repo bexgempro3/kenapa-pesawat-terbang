@@ -255,6 +255,7 @@ async function init() {
       speed: st.airflow.speed,
       aoaRad: st.airfoil.aoaRad,
       flapRad: st.airfoil.flapRad,
+      liftOffset: st.airfoil.liftOffset,
       pressureColorStrength: st.airflow.pressureColorStrength,
       downwashEmphasis: st.airflow.downwashEmphasis,
     });

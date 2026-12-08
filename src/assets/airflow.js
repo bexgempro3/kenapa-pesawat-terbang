@@ -84,11 +84,14 @@ export function createAirflowSystem() {
     speed = 1.6,
     aoaRad = 0.14,
     flapRad = 0,
+    liftOffset = 0,
     pressureColorStrength = 0, // 0 = neutral cream air, 1 = full cerulean/vermilion pressure coding
     downwashEmphasis = 0, // 0..1 extra glow/scale on exiting downwash wake
   } = {}) {
     tunnelGroup.visible = visible && flowOpacity > 0.01;
     if (!tunnelGroup.visible) return;
+    // Track elastic wing lift height so streamlines wrap seamlessly around rising airfoil with zero clipping
+    tunnelGroup.position.y = STAGE.airfoilCenterY + liftOffset;
 
     tunnelMat.opacity = clamp(flowOpacity, 0, 1) * 0.95;
     guideMat.opacity = clamp(flowOpacity, 0, 1) * 0.24;

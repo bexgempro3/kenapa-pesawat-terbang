@@ -122,12 +122,12 @@ export function createAircraft(texSets) {
   noseBand.position.set(-1.55, 0.01, 0);
   bodyGroup.add(noseBand);
 
-  // Vermilion heritage cheatline applique standing cleanly proud of fuselage bevel (z face at ±0.185)
+  // Vermilion heritage cheatline applique (CCW winding -> outward normals, cleanly proud of ±0.185 face)
   const stripeShape = new THREE.Shape();
-  stripeShape.moveTo(-1.46, 0.03);
-  stripeShape.lineTo(1.38, 0.09);
+  stripeShape.moveTo(-1.46, -0.02);
   stripeShape.lineTo(1.38, 0.03);
-  stripeShape.lineTo(-1.46, -0.02);
+  stripeShape.lineTo(1.38, 0.09);
+  stripeShape.lineTo(-1.46, 0.03);
   stripeShape.closePath();
 
   const stripeGeo = new THREE.ExtrudeGeometry(stripeShape, {
@@ -136,37 +136,37 @@ export function createAircraft(texSets) {
   });
   for (const side of [-1, 1]) {
     const stripe = new THREE.Mesh(stripeGeo, matVermilion);
-    stripe.position.set(0, 0, side > 0 ? 0.184 : -0.200);
+    stripe.position.set(0, 0, side > 0 ? 0.186 : -0.202);
     bodyGroup.add(stripe);
   }
 
-  // Sculpted cockpit windscreen standing cleanly proud on both flanks
+  // Sculpted cockpit windscreen (CCW winding -> razor-sharp dark glass from side & 3/4 views)
   const cockShape = new THREE.Shape();
   cockShape.moveTo(-1.50, 0.11);
-  cockShape.bezierCurveTo(-1.43, 0.19, -1.32, 0.23, -1.17, 0.23);
   cockShape.lineTo(-1.14, 0.11);
+  cockShape.lineTo(-1.17, 0.23);
+  cockShape.bezierCurveTo(-1.32, 0.23, -1.43, 0.19, -1.50, 0.11);
   cockShape.closePath();
-  const cockGeo = new THREE.ExtrudeGeometry(cockShape, { depth: 0.022, bevelEnabled: false, curveSegments: 16 });
+  const cockGeo = new THREE.ExtrudeGeometry(cockShape, { depth: 0.020, bevelEnabled: false, curveSegments: 16 });
   for (const side of [-1, 1]) {
     const cock = new THREE.Mesh(cockGeo, matSlateGlass);
-    cock.position.set(0, 0, side > 0 ? 0.184 : -0.206);
+    cock.position.set(0, 0, side > 0 ? 0.186 : -0.206);
     bodyGroup.add(cock);
   }
 
-  // Row of 11 crisp rounded cabin windows standing cleanly proud on both flanks
+  // Row of 11 crisp rounded cabin windows (true CCW stadium pill -> outward-facing front cap!)
   const winShape = new THREE.Shape();
   const ww = 0.034;
-  const wh = 0.052;
-  winShape.moveTo(-ww, -wh * 0.45);
-  winShape.absarc(0, -wh * 0.45, ww, Math.PI, 0, false);
+  const wh = 0.048;
+  winShape.absarc(0, -wh * 0.45, ww, Math.PI, Math.PI * 2, false);
   winShape.absarc(0, wh * 0.45, ww, 0, Math.PI, false);
   winShape.closePath();
-  const winGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.020, bevelEnabled: false, curveSegments: 10 });
+  const winGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.018, bevelEnabled: false, curveSegments: 12 });
   for (let i = 0; i < 11; i++) {
     const wx = -0.92 + i * 0.185;
     for (const side of [-1, 1]) {
       const win = new THREE.Mesh(winGeo, matSlateGlass);
-      win.position.set(wx, 0.145, side > 0 ? 0.184 : -0.204);
+      win.position.set(wx, 0.148, side > 0 ? 0.186 : -0.204);
       bodyGroup.add(win);
     }
   }
@@ -193,17 +193,17 @@ export function createAircraft(texSets) {
   tailMesh.receiveShadow = true;
   bodyGroup.add(tailMesh);
 
-  // Cream diagonal aviation stripe on tail fin (tail bevel ends at ±0.053 -> place cleanly at ±0.055)
+  // Cream diagonal aviation stripe on tail fin (CCW winding, cleanly proud at ±0.058)
   const chevShape = new THREE.Shape();
   chevShape.moveTo(1.28, 0.56);
   chevShape.lineTo(1.81, 0.56);
-  chevShape.lineTo(1.83, 0.67);
-  chevShape.lineTo(1.37, 0.67);
+  chevShape.lineTo(1.83, 0.68);
+  chevShape.lineTo(1.37, 0.68);
   chevShape.closePath();
   const chevGeo = new THREE.ExtrudeGeometry(chevShape, { depth: 0.014, bevelEnabled: false });
   for (const side of [-1, 1]) {
     const chev = new THREE.Mesh(chevGeo, matPaperCream);
-    chev.position.set(0, 0, side > 0 ? 0.054 : -0.068);
+    chev.position.set(0, 0, side > 0 ? 0.056 : -0.070);
     bodyGroup.add(chev);
   }
 

@@ -321,12 +321,12 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
     }
     if (ov.lowPressLabel > 0.01 && state.airfoil.visible) {
       const gUp = projectObj(stageGauges.upperGauge.group, camera);
-      drawDraftingTag(gUp.x - 10, gUp.y - 116, "TEKANAN RENDAH", "Aliran Atas Lebih Cepat", "#7AD0EE", true, ov.lowPressLabel, "center");
+      drawDraftingTag(gUp.x - 10, gUp.y - 122, "TEKANAN RENDAH", "Aliran Atas Lebih Cepat", "#7AD0EE", true, ov.lowPressLabel, "center");
     }
     if (ov.highPressLabel > 0.01 && state.airfoil.visible) {
       const gLo = projectObj(stageGauges.lowerGauge.group, camera);
-      // Placed cleanly to the right of lower brass gauge — 100% clear of y=79% subtitle!
-      drawDraftingTag(gLo.x + 92, gLo.y - 8, "TEKANAN TINGGI", "Menyangga dari Bawah", "#F07B59", true, ov.highPressLabel, "left");
+      // Placed cleanly to the right of lower brass gauge and clear of vertical brass rail & y=79% subtitle!
+      drawDraftingTag(gLo.x + 114, gLo.y - 8, "TEKANAN TINGGI", "Menyangga dari Bawah", "#F07B59", true, ov.highPressLabel, "left");
     }
 
     // 6. S5 — Flap Callout & Lift > Weight Balance on Liftoff

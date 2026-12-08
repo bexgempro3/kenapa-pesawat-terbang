@@ -367,13 +367,13 @@ export function createStages(texSets) {
     return { group: g, needlePivot };
   }
 
-  // Positioned cleanly in upper-right & lower-left corners of chamber (well above y=79% subtitles!)
+  // Mounted on foreground museum instrument plane (z = +0.55) so airflow ribbons glide cleanly BEHIND the dials!
   const upperGauge = createManometer(PALETTE.lowPressure, -1);
-  upperGauge.group.position.set(1.24, 2.48, -0.25);
+  upperGauge.group.position.set(1.18, 2.38, 0.55);
   chamberStage.add(upperGauge.group);
 
   const lowerGauge = createManometer(PALETTE.highPressure, 1);
-  lowerGauge.group.position.set(-1.32, -1.16, -0.25);
+  lowerGauge.group.position.set(-1.28, -1.16, 0.55);
   chamberStage.add(lowerGauge.group);
 
   // =========================================================================
