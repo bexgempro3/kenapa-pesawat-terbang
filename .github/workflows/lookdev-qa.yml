@@ -36,8 +36,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pw-
 
-      - name: Install Node & Chromium Headless Shell
+      - name: Install FFmpeg, Node & Chromium Headless Shell
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
 
