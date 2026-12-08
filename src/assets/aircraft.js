@@ -122,51 +122,44 @@ export function createAircraft(texSets) {
   noseBand.position.set(-1.55, 0.01, 0);
   bodyGroup.add(noseBand);
 
-  // Vermilion heritage cheatline applique (CCW winding -> outward normals, cleanly proud of ±0.185 face)
-  const stripeShape = new THREE.Shape();
-  stripeShape.moveTo(-1.46, -0.02);
-  stripeShape.lineTo(1.38, 0.03);
-  stripeShape.lineTo(1.38, 0.09);
-  stripeShape.lineTo(-1.46, 0.03);
-  stripeShape.closePath();
-
-  const stripeGeo = new THREE.ExtrudeGeometry(stripeShape, {
-    depth: 0.016,
-    bevelEnabled: false,
-  });
+  // Vermilion heritage cheatline applique (solid BoxGeometry -> 100% outward faces, cleanly proud of ±0.185)
+  const stripeGeo = new THREE.BoxGeometry(2.86, 0.066, 0.022);
   for (const side of [-1, 1]) {
     const stripe = new THREE.Mesh(stripeGeo, matVermilion);
-    stripe.position.set(0, 0, side > 0 ? 0.186 : -0.202);
+    stripe.position.set(-0.04, 0.036, side * 0.194);
+    stripe.rotation.z = 0.017;
     bodyGroup.add(stripe);
   }
 
-  // Sculpted cockpit windscreen (CCW winding -> razor-sharp dark glass from side & 3/4 views)
-  const cockShape = new THREE.Shape();
-  cockShape.moveTo(-1.50, 0.11);
-  cockShape.lineTo(-1.14, 0.11);
-  cockShape.lineTo(-1.17, 0.23);
-  cockShape.bezierCurveTo(-1.32, 0.23, -1.43, 0.19, -1.50, 0.11);
-  cockShape.closePath();
-  const cockGeo = new THREE.ExtrudeGeometry(cockShape, { depth: 0.020, bevelEnabled: false, curveSegments: 16 });
+  // Thin brass accent pinstripe sitting directly beneath vermilion cheatline
+  const brassPinGeo = new THREE.BoxGeometry(2.84, 0.016, 0.020);
   for (const side of [-1, 1]) {
-    const cock = new THREE.Mesh(cockGeo, matSlateGlass);
-    cock.position.set(0, 0, side > 0 ? 0.186 : -0.206);
-    bodyGroup.add(cock);
+    const pin = new THREE.Mesh(brassPinGeo, matBrass);
+    pin.position.set(-0.04, -0.008, side * 0.193);
+    pin.rotation.z = 0.017;
+    bodyGroup.add(pin);
   }
 
-  // Row of 11 crisp rounded cabin windows (true CCW stadium pill -> outward-facing front cap!)
-  const winShape = new THREE.Shape();
-  const ww = 0.034;
-  const wh = 0.048;
-  winShape.absarc(0, -wh * 0.45, ww, Math.PI, Math.PI * 2, false);
-  winShape.absarc(0, wh * 0.45, ww, 0, Math.PI, false);
-  winShape.closePath();
-  const winGeo = new THREE.ExtrudeGeometry(winShape, { depth: 0.018, bevelEnabled: false, curveSegments: 12 });
+  // Sculpted cockpit windscreen (solid chamfered panes standing cleanly proud at ±0.194)
+  const cockMainGeo = new THREE.BoxGeometry(0.24, 0.105, 0.024);
+  const cockNoseGeo = new THREE.BoxGeometry(0.16, 0.088, 0.024);
+  for (const side of [-1, 1]) {
+    const c1 = new THREE.Mesh(cockMainGeo, matSlateGlass);
+    c1.position.set(-1.26, 0.165, side * 0.194);
+    const c2 = new THREE.Mesh(cockNoseGeo, matSlateGlass);
+    c2.position.set(-1.42, 0.148, side * 0.193);
+    c2.rotation.z = 0.34;
+    bodyGroup.add(c1, c2);
+  }
+
+  // Row of 11 crisp rounded passenger cabin windows (solid CapsuleGeometry flattened to 2.5D pills!)
+  const winGeo = new THREE.CapsuleGeometry(0.033, 0.038, 6, 12);
+  winGeo.scale(1.0, 1.0, 0.42);
   for (let i = 0; i < 11; i++) {
     const wx = -0.92 + i * 0.185;
     for (const side of [-1, 1]) {
       const win = new THREE.Mesh(winGeo, matSlateGlass);
-      win.position.set(wx, 0.148, side > 0 ? 0.186 : -0.204);
+      win.position.set(wx, 0.152, side * 0.193);
       bodyGroup.add(win);
     }
   }
@@ -193,17 +186,11 @@ export function createAircraft(texSets) {
   tailMesh.receiveShadow = true;
   bodyGroup.add(tailMesh);
 
-  // Cream diagonal aviation stripe on tail fin (CCW winding, cleanly proud at ±0.058)
-  const chevShape = new THREE.Shape();
-  chevShape.moveTo(1.28, 0.56);
-  chevShape.lineTo(1.81, 0.56);
-  chevShape.lineTo(1.83, 0.68);
-  chevShape.lineTo(1.37, 0.68);
-  chevShape.closePath();
-  const chevGeo = new THREE.ExtrudeGeometry(chevShape, { depth: 0.014, bevelEnabled: false });
+  // Cream aviation stripe on tail fin (solid BoxGeometry cleanly proud at ±0.056)
+  const chevGeo = new THREE.BoxGeometry(0.47, 0.105, 0.020);
   for (const side of [-1, 1]) {
     const chev = new THREE.Mesh(chevGeo, matPaperCream);
-    chev.position.set(0, 0, side > 0 ? 0.056 : -0.070);
+    chev.position.set(1.56, 0.62, side * 0.056);
     bodyGroup.add(chev);
   }
 

@@ -231,12 +231,12 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
     // 1. Opening Title (S1)
     drawTitleCard(ov.titleAlpha);
 
-    // 2. S1 — Weight Vector (300 TON) anchored cleanly under aircraft belly
+    // 2. S1 — Weight Vector (300 TON) anchored cleanly under aircraft belly with generous gap above subtitle
     if (ov.weightVec > 0.01 && state.aircraft.visible) {
       const c = projectObj(aircraftAnchors.center, camera);
-      const len = 140 * ov.weightVec;
-      drawVectorArrow(c.x, c.y + 52, c.x, c.y + 52 + len, PALETTE.vermilion, ov.weightVec, { width: 6, head: 18 });
-      drawDraftingTag(c.x, c.y + 82 + len, "BERAT · 300 TON", "Gaya Gravitasi (Weight)", PALETTE.vermilion, false, ov.weightVec);
+      const len = 112 * ov.weightVec;
+      drawVectorArrow(c.x, c.y + 46, c.x, c.y + 46 + len, PALETTE.vermilion, ov.weightVec, { width: 6, head: 18 });
+      drawDraftingTag(c.x, c.y + 72 + len, "BERAT · 300 TON", "Gaya Gravitasi (Weight)", PALETTE.vermilion, false, ov.weightVec);
     }
 
     // 3. S2 — Thrust (left) vs Drag (right) placed cleanly inside vertical 9:16 margins (above fuselage)
@@ -329,10 +329,10 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
       drawDraftingTag(gLo.x + 114, gLo.y - 8, "TEKANAN TINGGI", "Menyangga dari Bawah", "#F07B59", true, ov.highPressLabel, "left");
     }
 
-    // 6. S5 — Flap Callout & Lift > Weight Balance on Liftoff
+    // 6. S5 — Flap Callout (clear in open sky above wing, zero tail overlap) & Lift > Weight Balance on Liftoff
     if (ov.flapLabel > 0.01 && state.aircraft.visible) {
       const fl = projectObj(aircraftAnchors.flapTip, camera);
-      drawLeaderCallout(fl.x, fl.y, fl.x + 42, fl.y - 110, "FLAP TURUN 24°", "Memperdalam Lengkungan", PALETTE.vermilion, false, ov.flapLabel);
+      drawLeaderCallout(fl.x, fl.y, fl.x - 54, fl.y - 168, "FLAP TURUN 24°", "Memperdalam Lengkungan", PALETTE.vermilion, false, ov.flapLabel);
     }
     if (ov.takeoffBalance > 0.01 && state.aircraft.visible) {
       const c = projectObj(aircraftAnchors.center, camera);
@@ -345,20 +345,20 @@ export function createOverlay2D(canvas, vttCues, { qaMode = false } = {}) {
       drawDraftingTag(c.x, c.y + 80 + wLen, "WEIGHT", null, PALETTE.vermilion, false, ov.takeoffBalance * 0.85);
     }
 
-    // 7. S6 — Subtle closing editorial sign-off hairline
+    // 7. S6 — Crisp closing editorial sign-off hairline
     if (ov.outroCaption > 0.01) {
       ctx.save();
-      ctx.globalAlpha = ov.outroCaption * 0.72;
-      ctx.strokeStyle = "rgba(24, 37, 50, 0.25)";
-      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = ov.outroCaption * 0.88;
+      ctx.strokeStyle = "rgba(24, 37, 50, 0.34)";
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(220, 142);
-      ctx.lineTo(500, 142);
+      ctx.moveTo(190, 148);
+      ctx.lineTo(530, 148);
       ctx.stroke();
       ctx.textAlign = "center";
-      ctx.font = '600 14px "IBM Plex Mono", monospace';
+      ctx.font = '700 16px "IBM Plex Mono", monospace';
       ctx.fillStyle = PALETTE.inkDark;
-      ctx.fillText("AKSI KE BAWAH  →  REAKSI KE ATAS", WIDTH * 0.5, 166);
+      ctx.fillText("AKSI KE BAWAH  →  REAKSI KE ATAS", WIDTH * 0.5, 174);
       ctx.restore();
     }
 
