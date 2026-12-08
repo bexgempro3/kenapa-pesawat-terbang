@@ -1,0 +1,22 @@
+{
+  "size": "720x1280",
+  "quality": 92,
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [2.2, 16.2, 22.8, 47.8, 58.8]
+  },
+  "assets": [
+    {
+      "asset": "aircraft",
+      "sheet": "out/lookdev/assets-aircraft.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.65
+    },
+    {
+      "asset": "airfoil",
+      "sheet": "out/lookdev/assets-airfoil.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.65
+    }
+  ]
+}

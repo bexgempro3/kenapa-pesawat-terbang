@@ -1,0 +1,34 @@
+[
+  {
+    "id": "jet_engine",
+    "url": "https://cdn.freesound.org/previews/534/534856_7108357-hq.mp3",
+    "trim": "0:9.5",
+    "out": "assets/sfx/jet_engine.wav"
+  },
+  {
+    "id": "wind_amb",
+    "url": "https://cdn.freesound.org/previews/394/394964_1675920-hq.mp3",
+    "trim": "0:22",
+    "out": "assets/sfx/wind_amb.wav"
+  },
+  {
+    "id": "paper_slide",
+    "url": "https://cdn.freesound.org/previews/352/352914_1766783-hq.mp3",
+    "out": "assets/sfx/paper_slide.wav"
+  },
+  {
+    "id": "paper_stroke",
+    "url": "https://cdn.freesound.org/previews/428/428338_8617763-hq.mp3",
+    "out": "assets/sfx/paper_stroke.wav"
+  },
+  {
+    "id": "deep_whoosh",
+    "url": "https://cdn.freesound.org/previews/351/351256_2247456-hq.mp3",
+    "out": "assets/sfx/deep_whoosh.wav"
+  },
+  {
+    "id": "air_whoosh",
+    "url": "https://cdn.freesound.org/previews/60/60026_71257-hq.mp3",
+    "out": "assets/sfx/air_whoosh.wav"
+  }
+]

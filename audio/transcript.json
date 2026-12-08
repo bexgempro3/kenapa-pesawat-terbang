@@ -1,0 +1,1239 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 67.37999872,
+  "text": " Pesawat penumpang bermuatan penuh, beratnya bisa menembus tiga ratus ton. Logam sebesar itu tak punya pijakan, tapi tetap terangkat oleh udara. Kuncinya dimulai dari kecepatan. Mesin jet mendorong pesawat melaju kencang di landasan, memaksa arus udara mengalir deras melewati sayap. Jika sayap dibelah, permukaan atasnya melengkung, dan badannya sedikit mendongak, membentuk sudut serang. Bentuk ini langsung membelah serta mengarahkan arus angin Udara yang menyusuri lengkungan sayap dibelokkan deras ke bawah Sebagai reaksi, udara itu balik mendorong sayap ke atas Di saat persamaan, arus di atas sayap melaju lebih cepat sehingga tekanannya turun Sementara tekanan tinggi di bawah ikut menyangka Saat lepas landas, flap di tepi belakang diturunkan untuk memperdalam lengkungan Begitu gaya angkat melampaui berat pesawat, roda pun terangkat Pesawat tidak melawan udara, ia mendorong masa udara ke bawah setiap detik Lalu meluncur di atas palasannya",
+  "words": [
+    {
+      "word": "Pesawat",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "word": "penumpang",
+      "start": 0.4,
+      "end": 1.02
+    },
+    {
+      "word": "bermuatan",
+      "start": 1.02,
+      "end": 1.54
+    },
+    {
+      "word": "penuh,",
+      "start": 1.54,
+      "end": 2.5
+    },
+    {
+      "word": "beratnya",
+      "start": 2.5,
+      "end": 2.9
+    },
+    {
+      "word": "bisa",
+      "start": 2.9,
+      "end": 3.18
+    },
+    {
+      "word": "menembus",
+      "start": 3.18,
+      "end": 3.64
+    },
+    {
+      "word": "tiga",
+      "start": 3.64,
+      "end": 4.12
+    },
+    {
+      "word": "ratus",
+      "start": 4.12,
+      "end": 4.58
+    },
+    {
+      "word": "ton.",
+      "start": 4.58,
+      "end": 5.38
+    },
+    {
+      "word": "Logam",
+      "start": 6.1,
+      "end": 6.52
+    },
+    {
+      "word": "sebesar",
+      "start": 6.52,
+      "end": 6.92
+    },
+    {
+      "word": "itu",
+      "start": 6.92,
+      "end": 7.16
+    },
+    {
+      "word": "tak",
+      "start": 7.16,
+      "end": 7.36
+    },
+    {
+      "word": "punya",
+      "start": 7.36,
+      "end": 7.62
+    },
+    {
+      "word": "pijakan,",
+      "start": 7.62,
+      "end": 8.82
+    },
+    {
+      "word": "tapi",
+      "start": 8.82,
+      "end": 8.92
+    },
+    {
+      "word": "tetap",
+      "start": 8.92,
+      "end": 9.2
+    },
+    {
+      "word": "terangkat",
+      "start": 9.2,
+      "end": 9.8
+    },
+    {
+      "word": "oleh",
+      "start": 9.8,
+      "end": 10.06
+    },
+    {
+      "word": "udara.",
+      "start": 10.06,
+      "end": 10.46
+    },
+    {
+      "word": "Kuncinya",
+      "start": 11.72,
+      "end": 12.04
+    },
+    {
+      "word": "dimulai",
+      "start": 12.04,
+      "end": 12.5
+    },
+    {
+      "word": "dari",
+      "start": 12.5,
+      "end": 12.74
+    },
+    {
+      "word": "kecepatan.",
+      "start": 12.74,
+      "end": 13.28
+    },
+    {
+      "word": "Mesin",
+      "start": 14.14,
+      "end": 14.28
+    },
+    {
+      "word": "jet",
+      "start": 14.28,
+      "end": 14.54
+    },
+    {
+      "word": "mendorong",
+      "start": 14.54,
+      "end": 14.96
+    },
+    {
+      "word": "pesawat",
+      "start": 14.96,
+      "end": 15.38
+    },
+    {
+      "word": "melaju",
+      "start": 15.38,
+      "end": 15.78
+    },
+    {
+      "word": "kencang",
+      "start": 15.78,
+      "end": 16.16
+    },
+    {
+      "word": "di",
+      "start": 16.16,
+      "end": 16.36
+    },
+    {
+      "word": "landasan,",
+      "start": 16.36,
+      "end": 17.26
+    },
+    {
+      "word": "memaksa",
+      "start": 17.46,
+      "end": 17.74
+    },
+    {
+      "word": "arus",
+      "start": 17.74,
+      "end": 17.92
+    },
+    {
+      "word": "udara",
+      "start": 17.92,
+      "end": 18.28
+    },
+    {
+      "word": "mengalir",
+      "start": 18.28,
+      "end": 18.78
+    },
+    {
+      "word": "deras",
+      "start": 18.78,
+      "end": 19.22
+    },
+    {
+      "word": "melewati",
+      "start": 19.22,
+      "end": 19.66
+    },
+    {
+      "word": "sayap.",
+      "start": 19.66,
+      "end": 19.98
+    },
+    {
+      "word": "Jika",
+      "start": 21.12,
+      "end": 21.44
+    },
+    {
+      "word": "sayap",
+      "start": 21.44,
+      "end": 21.78
+    },
+    {
+      "word": "dibelah,",
+      "start": 21.78,
+      "end": 22.64
+    },
+    {
+      "word": "permukaan",
+      "start": 22.64,
+      "end": 23.1
+    },
+    {
+      "word": "atasnya",
+      "start": 23.1,
+      "end": 23.5
+    },
+    {
+      "word": "melengkung,",
+      "start": 23.5,
+      "end": 24.38
+    },
+    {
+      "word": "dan",
+      "start": 24.38,
+      "end": 24.52
+    },
+    {
+      "word": "badannya",
+      "start": 24.52,
+      "end": 25.02
+    },
+    {
+      "word": "sedikit",
+      "start": 25.02,
+      "end": 25.44
+    },
+    {
+      "word": "mendongak,",
+      "start": 25.44,
+      "end": 26.24
+    },
+    {
+      "word": "membentuk",
+      "start": 26.24,
+      "end": 26.62
+    },
+    {
+      "word": "sudut",
+      "start": 26.62,
+      "end": 27
+    },
+    {
+      "word": "serang.",
+      "start": 27,
+      "end": 27.32
+    },
+    {
+      "word": "Bentuk",
+      "start": 28.34,
+      "end": 28.64
+    },
+    {
+      "word": "ini",
+      "start": 28.64,
+      "end": 28.78
+    },
+    {
+      "word": "langsung",
+      "start": 28.78,
+      "end": 29.32
+    },
+    {
+      "word": "membelah",
+      "start": 29.32,
+      "end": 29.88
+    },
+    {
+      "word": "serta",
+      "start": 29.88,
+      "end": 30.26
+    },
+    {
+      "word": "mengarahkan",
+      "start": 30.26,
+      "end": 30.92
+    },
+    {
+      "word": "arus",
+      "start": 30.92,
+      "end": 31.38
+    },
+    {
+      "word": "angin",
+      "start": 31.38,
+      "end": 31.74
+    },
+    {
+      "word": "Udara",
+      "start": 33.08,
+      "end": 33.5
+    },
+    {
+      "word": "yang",
+      "start": 33.5,
+      "end": 33.66
+    },
+    {
+      "word": "menyusuri",
+      "start": 33.66,
+      "end": 34.1
+    },
+    {
+      "word": "lengkungan",
+      "start": 34.1,
+      "end": 34.6
+    },
+    {
+      "word": "sayap",
+      "start": 34.6,
+      "end": 34.98
+    },
+    {
+      "word": "dibelokkan",
+      "start": 34.98,
+      "end": 35.62
+    },
+    {
+      "word": "deras",
+      "start": 35.62,
+      "end": 36
+    },
+    {
+      "word": "ke",
+      "start": 36,
+      "end": 36.24
+    },
+    {
+      "word": "bawah",
+      "start": 36.24,
+      "end": 36.48
+    },
+    {
+      "word": "Sebagai",
+      "start": 37.22,
+      "end": 37.56
+    },
+    {
+      "word": "reaksi,",
+      "start": 37.56,
+      "end": 38.64
+    },
+    {
+      "word": "udara",
+      "start": 38.64,
+      "end": 38.86
+    },
+    {
+      "word": "itu",
+      "start": 38.86,
+      "end": 39.04
+    },
+    {
+      "word": "balik",
+      "start": 39.04,
+      "end": 39.44
+    },
+    {
+      "word": "mendorong",
+      "start": 39.44,
+      "end": 39.88
+    },
+    {
+      "word": "sayap",
+      "start": 39.88,
+      "end": 40.36
+    },
+    {
+      "word": "ke",
+      "start": 40.36,
+      "end": 40.54
+    },
+    {
+      "word": "atas",
+      "start": 40.54,
+      "end": 40.94
+    },
+    {
+      "word": "Di",
+      "start": 41.74,
+      "end": 41.96
+    },
+    {
+      "word": "saat",
+      "start": 41.96,
+      "end": 42.1
+    },
+    {
+      "word": "persamaan,",
+      "start": 42.1,
+      "end": 43.04
+    },
+    {
+      "word": "arus",
+      "start": 43.04,
+      "end": 43.32
+    },
+    {
+      "word": "di",
+      "start": 43.32,
+      "end": 43.5
+    },
+    {
+      "word": "atas",
+      "start": 43.5,
+      "end": 43.64
+    },
+    {
+      "word": "sayap",
+      "start": 43.64,
+      "end": 44
+    },
+    {
+      "word": "melaju",
+      "start": 44,
+      "end": 44.42
+    },
+    {
+      "word": "lebih",
+      "start": 44.42,
+      "end": 44.62
+    },
+    {
+      "word": "cepat",
+      "start": 44.62,
+      "end": 45.04
+    },
+    {
+      "word": "sehingga",
+      "start": 45.04,
+      "end": 45.52
+    },
+    {
+      "word": "tekanannya",
+      "start": 45.52,
+      "end": 45.94
+    },
+    {
+      "word": "turun",
+      "start": 45.94,
+      "end": 46.32
+    },
+    {
+      "word": "Sementara",
+      "start": 46.24,
+      "end": 47.2
+    },
+    {
+      "word": "tekanan",
+      "start": 47.2,
+      "end": 47.6
+    },
+    {
+      "word": "tinggi",
+      "start": 47.6,
+      "end": 47.86
+    },
+    {
+      "word": "di",
+      "start": 47.86,
+      "end": 48
+    },
+    {
+      "word": "bawah",
+      "start": 48,
+      "end": 48.34
+    },
+    {
+      "word": "ikut",
+      "start": 48.34,
+      "end": 48.94
+    },
+    {
+      "word": "menyangka",
+      "start": 48.94,
+      "end": 49.42
+    },
+    {
+      "word": "Saat",
+      "start": 50.46,
+      "end": 50.74
+    },
+    {
+      "word": "lepas",
+      "start": 50.74,
+      "end": 51.02
+    },
+    {
+      "word": "landas,",
+      "start": 51.02,
+      "end": 51.84
+    },
+    {
+      "word": "flap",
+      "start": 51.84,
+      "end": 52.06
+    },
+    {
+      "word": "di",
+      "start": 52.06,
+      "end": 52.24
+    },
+    {
+      "word": "tepi",
+      "start": 52.24,
+      "end": 52.38
+    },
+    {
+      "word": "belakang",
+      "start": 52.38,
+      "end": 52.76
+    },
+    {
+      "word": "diturunkan",
+      "start": 52.76,
+      "end": 53.3
+    },
+    {
+      "word": "untuk",
+      "start": 53.3,
+      "end": 53.68
+    },
+    {
+      "word": "memperdalam",
+      "start": 53.68,
+      "end": 54.22
+    },
+    {
+      "word": "lengkungan",
+      "start": 54.22,
+      "end": 54.78
+    },
+    {
+      "word": "Begitu",
+      "start": 55.58,
+      "end": 55.98
+    },
+    {
+      "word": "gaya",
+      "start": 55.98,
+      "end": 56.24
+    },
+    {
+      "word": "angkat",
+      "start": 56.24,
+      "end": 56.5
+    },
+    {
+      "word": "melampaui",
+      "start": 56.5,
+      "end": 57.2
+    },
+    {
+      "word": "berat",
+      "start": 57.2,
+      "end": 57.4
+    },
+    {
+      "word": "pesawat,",
+      "start": 57.4,
+      "end": 58.46
+    },
+    {
+      "word": "roda",
+      "start": 58.46,
+      "end": 58.64
+    },
+    {
+      "word": "pun",
+      "start": 58.64,
+      "end": 58.96
+    },
+    {
+      "word": "terangkat",
+      "start": 58.96,
+      "end": 59.72
+    },
+    {
+      "word": "Pesawat",
+      "start": 60.48,
+      "end": 60.92
+    },
+    {
+      "word": "tidak",
+      "start": 60.92,
+      "end": 61.16
+    },
+    {
+      "word": "melawan",
+      "start": 61.16,
+      "end": 61.46
+    },
+    {
+      "word": "udara,",
+      "start": 61.46,
+      "end": 62.44
+    },
+    {
+      "word": "ia",
+      "start": 62.44,
+      "end": 62.58
+    },
+    {
+      "word": "mendorong",
+      "start": 62.58,
+      "end": 63
+    },
+    {
+      "word": "masa",
+      "start": 63,
+      "end": 63.24
+    },
+    {
+      "word": "udara",
+      "start": 63.24,
+      "end": 63.52
+    },
+    {
+      "word": "ke",
+      "start": 63.52,
+      "end": 63.72
+    },
+    {
+      "word": "bawah",
+      "start": 63.72,
+      "end": 63.98
+    },
+    {
+      "word": "setiap",
+      "start": 63.98,
+      "end": 64.42
+    },
+    {
+      "word": "detik",
+      "start": 64.42,
+      "end": 64.76
+    },
+    {
+      "word": "Lalu",
+      "start": 65.1,
+      "end": 65.34
+    },
+    {
+      "word": "meluncur",
+      "start": 65.34,
+      "end": 65.9
+    },
+    {
+      "word": "di",
+      "start": 65.9,
+      "end": 66.18
+    },
+    {
+      "word": "atas",
+      "start": 66.18,
+      "end": 66.52
+    },
+    {
+      "word": "palasannya",
+      "start": 66.52,
+      "end": 67.08
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 4.9,
+      "text": " Pesawat penumpang bermuatan penuh, beratnya bisa menembus tiga ratus ton.",
+      "tokens": [
+        50365,
+        430,
+        279,
+        38036,
+        3435,
+        1420,
+        656,
+        50001,
+        84,
+        25649,
+        3435,
+        3232,
+        11,
+        5948,
+        267,
+        7457,
+        14386,
+        1706,
+        443,
+        21441,
+        256,
+        9900,
+        5937,
+        301,
+        2952,
+        13,
+        50610
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 6.08,
+      "end": 10.5,
+      "text": " Logam sebesar itu tak punya pijakan, tapi tetap terangkat oleh udara.",
+      "tokens": [
+        50669,
+        10824,
+        335,
+        369,
+        6446,
+        289,
+        9032,
+        991,
+        32781,
+        280,
+        1718,
+        14910,
+        11,
+        23901,
+        23319,
+        569,
+        1796,
+        656,
+        20876,
+        50051,
+        11727,
+        2419,
+        13,
+        50890
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 11.679999,
+      "end": 13.299999,
+      "text": " Kuncinya dimulai dari kecepatan.",
+      "tokens": [
+        50949,
+        19089,
+        20021,
+        3016,
+        5013,
+        425,
+        1301,
+        15597,
+        803,
+        384,
+        11584,
+        282,
+        13,
+        51030
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 14.04,
+      "end": 16.779999,
+      "text": " Mesin jet mendorong pesawat melaju kencang di landasan,",
+      "tokens": [
+        51067,
+        17485,
+        259,
+        14452,
+        31161,
+        284,
+        556,
+        9262,
+        38036,
+        4795,
+        33166,
+        18787,
+        66,
+        656,
+        1026,
+        2117,
+        40336,
+        11,
+        51204
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 17.359999,
+      "end": 19.98,
+      "text": " memaksa arus udara mengalir deras melewati sayap.",
+      "tokens": [
+        51233,
+        1334,
+        5461,
+        64,
+        594,
+        301,
+        11727,
+        2419,
+        15330,
+        304,
+        347,
+        1163,
+        296,
+        385,
+        306,
+        86,
+        6908,
+        584,
+        569,
+        13,
+        51364
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 20.6,
+      "end": 24,
+      "text": " Jika sayap dibelah, permukaan atasnya melengkung,",
+      "tokens": [
+        51395,
+        508,
+        5439,
+        584,
+        569,
+        23064,
+        338,
+        545,
+        11,
+        4784,
+        13599,
+        282,
+        412,
+        296,
+        7457,
+        4795,
+        1501,
+        40100,
+        11,
+        51565
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 24.359999,
+      "end": 27.34,
+      "text": " dan badannya sedikit mendongak, membentuk sudut serang.",
+      "tokens": [
+        51583,
+        3277,
+        1578,
+        24225,
+        9643,
+        48183,
+        31161,
+        556,
+        514,
+        11,
+        27942,
+        317,
+        2034,
+        3707,
+        325,
+        816,
+        656,
+        13,
+        51732
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.105299495,
+      "compression_ratio": 1.6141078,
+      "no_speech_prob": 0.0010757446
+    },
+    {
+      "id": 7,
+      "seek": 2734,
+      "start": 27.34,
+      "end": 31.78,
+      "text": " Bentuk ini langsung membelah serta mengarahkan arus angin",
+      "tokens": [
+        50365,
+        28894,
+        2034,
+        7408,
+        2265,
+        32052,
+        1334,
+        5390,
+        545,
+        816,
+        1328,
+        15330,
+        34420,
+        5225,
+        594,
+        301,
+        364,
+        1494,
+        50587
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 8,
+      "seek": 2734,
+      "start": 31.78,
+      "end": 36.54,
+      "text": " Udara yang menyusuri lengkungan sayap dibelokkan deras ke bawah",
+      "tokens": [
+        50587,
+        624,
+        67,
+        2419,
+        5581,
+        46975,
+        301,
+        9744,
+        35044,
+        40100,
+        282,
+        584,
+        569,
+        23064,
+        338,
+        453,
+        5225,
+        1163,
+        296,
+        803,
+        40463,
+        545,
+        50825
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 9,
+      "seek": 2734,
+      "start": 36.54,
+      "end": 40.98,
+      "text": " Sebagai reaksi, udara itu balik mendorong sayap ke atas",
+      "tokens": [
+        50825,
+        1100,
+        39923,
+        319,
+        45042,
+        11,
+        11727,
+        2419,
+        9032,
+        3119,
+        1035,
+        31161,
+        284,
+        556,
+        584,
+        569,
+        803,
+        412,
+        296,
+        51047
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 10,
+      "seek": 2734,
+      "start": 40.98,
+      "end": 46.36,
+      "text": " Di saat persamaan, arus di atas sayap melaju lebih cepat sehingga tekanannya turun",
+      "tokens": [
+        51047,
+        8789,
+        23369,
+        868,
+        41270,
+        11,
+        594,
+        301,
+        1026,
+        412,
+        296,
+        584,
+        569,
+        4795,
+        33166,
+        20451,
+        45026,
+        267,
+        369,
+        571,
+        3680,
+        535,
+        5225,
+        24225,
+        3243,
+        409,
+        51316
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 11,
+      "seek": 2734,
+      "start": 46.36,
+      "end": 49.44,
+      "text": " Sementara tekanan tinggi di bawah ikut menyangka",
+      "tokens": [
+        51316,
+        318,
+        1712,
+        2419,
+        535,
+        5225,
+        282,
+        17922,
+        7834,
+        1026,
+        40463,
+        545,
+        4320,
+        325,
+        1706,
+        23594,
+        2330,
+        51470
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 12,
+      "seek": 2734,
+      "start": 49.44,
+      "end": 54.84,
+      "text": " Saat lepas landas, flap di tepi belakang diturunkan untuk memperdalam lengkungan",
+      "tokens": [
+        51470,
+        6299,
+        267,
+        476,
+        20990,
+        2117,
+        296,
+        11,
+        30781,
+        1026,
+        535,
+        22630,
+        989,
+        514,
+        656,
+        6176,
+        374,
+        3197,
+        282,
+        12711,
+        1334,
+        610,
+        67,
+        23819,
+        35044,
+        40100,
+        282,
+        51740
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09333528,
+      "compression_ratio": 1.6781116,
+      "no_speech_prob": 0.0019760132
+    },
+    {
+      "id": 13,
+      "seek": 5484,
+      "start": 54.84,
+      "end": 59.78,
+      "text": " Begitu gaya angkat melampaui berat pesawat, roda pun terangkat",
+      "tokens": [
+        50365,
+        879,
+        70,
+        6380,
+        290,
+        4427,
+        2562,
+        20876,
+        4795,
+        1215,
+        1459,
+        72,
+        5948,
+        267,
+        9262,
+        38036,
+        11,
+        744,
+        2675,
+        4468,
+        1796,
+        656,
+        20876,
+        50612
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.0971925,
+      "compression_ratio": 1.3902439,
+      "no_speech_prob": 0.0007915497
+    },
+    {
+      "id": 14,
+      "seek": 5484,
+      "start": 59.78,
+      "end": 64.8,
+      "text": " Pesawat tidak melawan udara, ia mendorong masa udara ke bawah setiap detik",
+      "tokens": [
+        50612,
+        430,
+        279,
+        38036,
+        18943,
+        4795,
+        41814,
+        11727,
+        2419,
+        11,
+        20721,
+        31161,
+        284,
+        556,
+        29216,
+        11727,
+        2419,
+        803,
+        40463,
+        545,
+        992,
+        72,
+        569,
+        1141,
+        1035,
+        50863
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.0971925,
+      "compression_ratio": 1.3902439,
+      "no_speech_prob": 0.0007915497
+    },
+    {
+      "id": 15,
+      "seek": 5484,
+      "start": 64.8,
+      "end": 67.08,
+      "text": " Lalu meluncur di atas palasannya",
+      "tokens": [
+        50863,
+        441,
+        4929,
+        4795,
+        409,
+        14112,
+        1026,
+        412,
+        296,
+        3984,
+        296,
+        24225,
+        50977
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.0971925,
+      "compression_ratio": 1.3902439,
+      "no_speech_prob": 0.0007915497
+    }
+  ]
+}

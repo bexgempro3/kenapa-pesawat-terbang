@@ -1,0 +1,30 @@
+{
+  "voice": "Charon",
+  "defaultStyle": "calm informative documentary narrator, natural Indonesian",
+  "scenes": [
+    {
+      "text": "Pesawat penumpang bermuatan penuh beratnya bisa menembus tiga ratus ton. Logam sebesar itu tak punya pijakan, tapi tetap terangkat oleh udara.",
+      "style": "calm intriguing documentary opening, steady pace"
+    },
+    {
+      "text": "Kuncinya dimulai dari kecepatan. Mesin jet mendorong pesawat melaju kencang di landasan, memaksa arus udara mengalir deras melewati sayap.",
+      "style": "clear energetic informative pace"
+    },
+    {
+      "text": "Jika sayap dibelah, permukaan atasnya melengkung, dan badannya sedikit mendongak membentuk sudut serang. Bentuk ini langsung membelah serta mengarahkan arus angin.",
+      "style": "focused precise explanation, crisp clarity"
+    },
+    {
+      "text": "Udara yang menyusuri lengkungan sayap dibelokkan deras ke bawah. Sebagai reaksi, udara itu balik mendorong sayap ke atas. <short pause> Di saat bersamaan, arus di atas sayap melaju lebih cepat sehingga tekanannya turun, sementara tekanan tinggi di bawah ikut menyangga.",
+      "style": "engaged clear scientific explanation, slight emphasis on cause and effect"
+    },
+    {
+      "text": "Saat lepas landas, flap di tepi belakang diturunkan untuk memperdalam lengkungan. Begitu gaya angkat melampaui berat pesawat, <short pause> roda pun terangkat.",
+      "style": "building anticipation then triumphant clarity"
+    },
+    {
+      "text": "Pesawat tidak melawan udara. Ia mendorong massa udara ke bawah setiap detik, lalu meluncur di atas balasannya.",
+      "style": "warm thoughtful concluding tone, unhurried"
+    }
+  ]
+}
